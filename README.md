@@ -2,11 +2,8 @@
 
 ⚡Reach me on [Discord](https://discordapp.com/users/686479657444311041),
  [Telegram](https://t.me/TheApsz) or on [Twitter](https://x.com/TheApsz)
- 
 
-✖️ Commissions Closed<br>
-[📊 Check out the queue](https://example.com)
-
+Commissions OPEN!
 
 <!--
 **TheApsz/TheApsz** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
