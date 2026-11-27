@@ -5,6 +5,13 @@
 
 Commissions OPEN!
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheApsz/TheApsz/main/assets/contrib-graph-dark.svg">
+  <img alt="Commits on all branches over the last year" src="https://raw.githubusercontent.com/TheApsz/TheApsz/main/assets/contrib-graph-light.svg">
+</picture>
+
+<sub>All branches, not just the default one. Updated daily.</sub>
+
 <!--
 **TheApsz/TheApsz** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 

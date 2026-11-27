@@ -1,0 +1,47 @@
+name: Contribution graph
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-graph
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check token
+        env:
+          CONTRIB_TOKEN: ${{ secrets.CONTRIB_TOKEN }}
+        run: |
+          if [ -z "$CONTRIB_TOKEN" ]; then
+            echo "::error::CONTRIB_TOKEN secret is not set"
+            exit 1
+          fi
+
+      - name: Generate graph
+        shell: pwsh
+        env:
+          CONTRIB_TOKEN: ${{ secrets.CONTRIB_TOKEN }}
+        run: ./scripts/generate-graph.ps1 -User TheApsz -OutDir assets
+
+      - name: Commit graph
+        run: |
+          git add assets
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update contribution graph"
+          git push
