@@ -1,7 +1,7 @@
 # **Apsz · Frontend developer**
 
-⚡Reach me on [Discord](https://discordapp.com/users/686479657444311041),
- [Telegram](https://t.me/TheApsz) or on [Twitter](https://x.com/TheApsz)
+⚡Reach me on [Discord](https://discordapp.com/users/686479657444311041) or on
+ [Telegram](https://t.me/TheApsz)
 
 Commissions OPEN!
 
