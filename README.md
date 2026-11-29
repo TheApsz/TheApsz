@@ -7,5 +7,5 @@
 ---
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheApsz/TheApsz/main/assets/contrib-graph-dark.svg">
-  <img alt="Commits on all branches over the last year" src="https://raw.githubusercontent.com/TheApsz/TheApsz/main/assets/contrib-graph-light.svg">
+  <img alt="Commits on all branches over the last year" src="https://raw.githubusercontent.com/TheApsz/TheApsz/main/assets/contrib-graph-dark.svg">
 </picture>
