@@ -19,6 +19,10 @@ $headers = @{
 }
 $authenticated = -not [string]::IsNullOrWhiteSpace($Token)
 if ($authenticated) {
+    $Token = $Token.Trim().Trim('"', "'")
+    $authenticated = -not [string]::IsNullOrWhiteSpace($Token)
+}
+if ($authenticated) {
     $headers['Authorization'] = "Bearer $Token"
 } else {
     Write-Warning 'No CONTRIB_TOKEN set. Public repos only, low rate limit.'
@@ -33,6 +37,9 @@ function Invoke-GitHub {
         } catch {
             $response = $_.Exception.Response
             $status = if ($response) { [int]$response.StatusCode } else { 0 }
+            if ($status -eq 401) {
+                throw "GitHub rejected CONTRIB_TOKEN with 401 Bad credentials. The PAT is expired, revoked, or was pasted wrong (token length $($Token.Length)). Make a new classic PAT with the 'repo' scope at https://github.com/settings/tokens and update the CONTRIB_TOKEN secret."
+            }
             $retryable = $status -eq 403 -or $status -eq 429 -or $status -ge 500
             if ($retryable -and $attempt -lt 3) {
                 $attempt++
@@ -73,6 +80,19 @@ try {
     $tz = [TimeZoneInfo]::FindSystemTimeZoneById($TimeZone)
 } catch {
     throw "Unknown time zone '$TimeZone'."
+}
+
+if ($authenticated) {
+    try {
+        $me = Invoke-GitHub -Uri 'https://api.github.com/user'
+    } catch {
+        if ($env:GITHUB_ACTIONS) { Write-Host "::error::$($_.Exception.Message)" }
+        throw
+    }
+    Write-Host "Authenticated as $($me.login)."
+    if ($me.login -ne $User) {
+        Write-Warning "Token belongs to '$($me.login)', not '$User'."
+    }
 }
 
 if ($authenticated) {
