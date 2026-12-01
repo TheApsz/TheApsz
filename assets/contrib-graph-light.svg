@@ -13,6 +13,7 @@
 <text x="576" y="30" font-size="10" fill="#57606a">Sep</text>
 <text x="632" y="30" font-size="10" fill="#57606a">Oct</text>
 <text x="702" y="30" font-size="10" fill="#57606a">Nov</text>
+<text x="746" y="30" font-size="10" fill="#57606a">Dec</text>
 <text x="25" y="59" font-size="9" fill="#57606a" text-anchor="end">Mon</text>
 <text x="25" y="87" font-size="9" fill="#57606a" text-anchor="end">Wed</text>
 <text x="25" y="115" font-size="9" fill="#57606a" text-anchor="end">Fri</text>
@@ -382,6 +383,7 @@
 <rect x="744" y="120" width="11" height="11" rx="2" fill="#ebedf0"><title>No commits on Sat, Nov 28, 2026</title></rect>
 <rect x="758" y="36" width="11" height="11" rx="2" fill="#9be9a8"><title>9 commits on Sun, Nov 29, 2026</title></rect>
 <rect x="758" y="50" width="11" height="11" rx="2" fill="#ebedf0"><title>No commits on Mon, Nov 30, 2026</title></rect>
+<rect x="758" y="64" width="11" height="11" rx="2" fill="#ebedf0"><title>No commits on Tue, Dec 1, 2026</title></rect>
 <text x="669" y="148" font-size="10" fill="#57606a" text-anchor="end">Less</text>
 <rect x="675" y="138" width="11" height="11" rx="2" fill="#ebedf0"/>
 <rect x="689" y="138" width="11" height="11" rx="2" fill="#9be9a8"/>
